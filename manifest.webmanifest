@@ -3,8 +3,8 @@
   "short_name": "Algo MC",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#1e1c1a",
-  "theme_color": "#1e1c1a",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
   "icons": [
     {
       "src": "apple-touch-icon.png",
