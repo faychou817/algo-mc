@@ -1,0 +1,15 @@
+{
+  "name": "Algo Trading Practice",
+  "short_name": "Algo MC",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1e1c1a",
+  "theme_color": "#1e1c1a",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
