@@ -17,7 +17,7 @@
   --bg: #070b18; --card: #12182b; --ink: #f4f7ff; --muted: #9aa6c3;
   --line: #2a3558; --zh: #b9c7ff; --cyan: #3ee0ff; --blue: #4d8dff;
   --green: #3ee08a; --amber: #ffbf47; --coral: #ff6d7a; --violet: #b794ff;
-  --header-offset: 108px;
+  --header-offset: 164px;
 }
 * { box-sizing: border-box; }
 html { color-scheme: dark; scroll-padding-top: var(--header-offset); }
@@ -129,12 +129,12 @@ footer { color: var(--muted); font-size: 13px; margin-top: 20px; }
         <div class="stat"><b>30</b><span class="small">practice pass · 練習合格</span></div>
         <div class="stat"><b>20/40</b><span class="small">real exam · 正式考試</span></div>
       </div>
+      <button class="btn" id="startBtn" type="button">Start 60 questions 開始 60 題</button>
       <p class="en">Each run has 60 random questions. Bruce's 7 questions appear every time. ATR, overfitting, K-means, calls, puts, and the five Greeks also appear every time.</p>
       <p class="zh">每次隨機 60 題。Bruce 那 7 題每次都會出現。ATR、過度擬合、K-means、認購、認沽、五個希臘值，每次也會出現。</p>
       <p class="en">Questions you missed come back more often next time. After you answer the same question correctly on later runs, it appears less often.</p>
       <p class="zh">你答錯過的題，下次會較常再出現。同一題連續答對之後，出現次數會減少。</p>
       <p class="small" id="statLine"></p>
-      <button class="btn" id="startBtn" type="button">Start 60 questions 開始 60 題</button>
       <button class="btn" id="resetBtn" type="button">Clear missed history 清除錯題紀錄</button>
     </div>
     <div id="play" class="hidden">
@@ -466,6 +466,7 @@ function startQuiz() {
   document.getElementById("result").classList.add("hidden");
   document.getElementById("play").classList.remove("hidden");
   renderQuestion();
+  window.scrollTo(0, 0);
 }
 function renderQuestion() {
   const q = paper[idx];
