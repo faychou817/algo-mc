@@ -1,5 +1,5 @@
 // 先向網站拿最新頁面；沒有網路時，才用手機裡存下的舊頁。
-const CACHE = "algo-mc-v2";
+const CACHE = "algo-mc-v3";
 const FILES = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
