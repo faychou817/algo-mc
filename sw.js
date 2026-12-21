@@ -1,5 +1,5 @@
 // 先向網站拿最新頁面；沒有網路時，才用手機裡存下的舊頁。
-const CACHE = "algo-mc-v5";
+const CACHE = "algo-mc-v6";
 const FILES = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webmanifest",
   "./figures/rr-table.jpg", "./figures/support-resistance.jpg", "./figures/hh-ll.jpg",
   "./figures/morning-star.jpg", "./figures/morning-star-rule.jpg", "./figures/ma-ema.jpg",
@@ -11,7 +11,15 @@ const FILES = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webma
   "./figures/straddle.jpg", "./figures/strangle.jpg", "./figures/iron-condor.jpg",
   "./figures/limit-orders.jpg", "./figures/stop-orders.jpg", "./figures/crude-retest.jpg",
   "./figures/payoff-charts.jpg", "./figures/mt5-panels.jpg", "./figures/fib-618.jpg",
-  "./figures/crude-retest-text.jpg"];
+  "./figures/crude-retest-text.jpg",
+  "./figures/quiz-rr-table.jpg", "./figures/quiz-hh-ll.jpg", "./figures/quiz-ma-ema.jpg",
+  "./figures/quiz-bollinger.jpg", "./figures/quiz-squeeze.jpg", "./figures/quiz-macd.jpg",
+  "./figures/quiz-ea-structure.jpg", "./figures/quiz-kd-alert.jpg",
+  "./figures/quiz-covered-call.jpg", "./figures/quiz-protective-put.jpg", "./figures/quiz-bull-call.jpg",
+  "./figures/quiz-bear-call.jpg", "./figures/quiz-bear-put.jpg", "./figures/quiz-bull-put.jpg",
+  "./figures/quiz-straddle.jpg", "./figures/quiz-strangle.jpg", "./figures/quiz-iron-condor.jpg",
+  "./figures/quiz-limit-orders.jpg", "./figures/quiz-stop-orders.jpg", "./figures/quiz-crude-retest.jpg",
+  "./figures/quiz-mt5-panels.jpg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
