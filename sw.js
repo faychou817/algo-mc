@@ -1,6 +1,17 @@
 // 先向網站拿最新頁面；沒有網路時，才用手機裡存下的舊頁。
-const CACHE = "algo-mc-v3";
-const FILES = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webmanifest"];
+const CACHE = "algo-mc-v5";
+const FILES = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webmanifest",
+  "./figures/rr-table.jpg", "./figures/support-resistance.jpg", "./figures/hh-ll.jpg",
+  "./figures/morning-star.jpg", "./figures/morning-star-rule.jpg", "./figures/ma-ema.jpg",
+  "./figures/ema-cross.jpg", "./figures/bollinger.jpg", "./figures/squeeze.jpg",
+  "./figures/macd.jpg", "./figures/bull-divergence.jpg", "./figures/rsi-chart.jpg",
+  "./figures/mt5-layout.jpg", "./figures/ea-structure.jpg", "./figures/kd-alert.jpg",
+  "./figures/covered-call.jpg", "./figures/protective-put.jpg", "./figures/bull-call.jpg",
+  "./figures/bear-call.jpg", "./figures/bear-put.jpg", "./figures/bull-put.jpg",
+  "./figures/straddle.jpg", "./figures/strangle.jpg", "./figures/iron-condor.jpg",
+  "./figures/limit-orders.jpg", "./figures/stop-orders.jpg", "./figures/crude-retest.jpg",
+  "./figures/payoff-charts.jpg", "./figures/mt5-panels.jpg", "./figures/fib-618.jpg",
+  "./figures/crude-retest-text.jpg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
