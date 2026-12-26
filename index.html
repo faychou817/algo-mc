@@ -59,13 +59,31 @@ nav button[data-tab="notes"].on { background: linear-gradient(90deg, #c4a1ff, #7
   padding: 11px 16px; margin: 8px 8px 0 0;
 }
 #resetBtn, #restartBtn, #restartResultBtn, #prevBtn { background: transparent; border: 1px solid #4a587f; color: #d5def5; margin-top: 8px; }
-/* 上一題靠左，下一題靠右。兩個按鍵分開放，單手比較好按。 */
-.navrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
-.navrow .btn { margin: 0; }
+/* 同一行：左上一題，中重新開始，右下一題。字級和內距縮小，手機才放得下。 */
+.navrow {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 6px; margin-top: 8px;
+}
+.navrow .btn {
+  margin: 0; padding: 8px 8px; font-size: 13px; line-height: 1.2;
+  white-space: nowrap; min-height: 40px;
+}
+#prevBtn { justify-self: start; }
+#restartBtn { justify-self: center; display: inline-block; color: var(--muted); border-color: #3a4668; }
+#nextBtn { justify-self: end; }
 #prevBtn:disabled { opacity: 0.4; }
-/* 重新開始放在下一列中間，字較細。它會清掉這份卷，所以不要和下一題放在一起。 */
-#restartBtn { display: block; margin: 12px auto 0; padding: 6px 12px; font-size: 14px; color: var(--muted); border-color: #3a4668; }
 .qno { color: var(--amber); font-weight: 800; margin: 0 0 6px; }
+/* 錯題與貼士：題目、選項、答案、解釋分開，避免擠成一段。 */
+.revitem { padding: 16px 14px 14px; }
+.revitem .en, .revitem .zh { line-height: 1.55; }
+.revq { margin: 0 0 12px; }
+.revq .en { font-size: 18px; margin-bottom: 6px; }
+.revchoices { margin: 4px 0 12px; }
+.revchoices .choice { cursor: default; }
+.ansbox { margin: 8px 0; padding: 10px 12px; border-radius: 12px; border-left: 3px solid var(--green); background: #0d2a1c; }
+.ansbox .en, .ansbox .zh, .revitem .whybox .en, .revitem .whybox .zh { margin-bottom: 4px; }
+.revitem .whybox { margin-top: 8px; }
+.revmiss { margin: 10px 0 0; }
 main { padding: 14px 14px 90px; max-width: 820px; margin: 0 auto; }
 .card, .note {
   background: linear-gradient(180deg, #17203a, #101628);
@@ -200,10 +218,10 @@ footer { color: var(--muted); font-size: 13px; margin-top: 20px; }
       <div class="card" id="qcard"></div>
       <div class="navrow">
         <button class="btn" id="prevBtn" type="button">Previous 上一題</button>
+        <!-- 重新開始放中間。按下去仍會先確認，因為這份卷的答案會清掉。 -->
+        <button class="btn" id="restartBtn" type="button">Restart 重新開始</button>
         <button class="btn" id="nextBtn" type="button">Next 下一題</button>
       </div>
-      <!-- 重新開始會放棄這份卷。放在上一題／下一題下面，避免誤按。 -->
-      <button class="btn" id="restartBtn" type="button">Restart 重新開始</button>
     </div>
     <div id="result" class="hidden"></div>
   </section>
@@ -1236,7 +1254,9 @@ function showResult() {
   missed.forEach(q => {
     const d = document.createElement("div");
     d.className = "card";
-    d.innerHTML = "<p class='en'>" + q.en + "</p><p class='zh'>" + q.zh + "</p><p class='en'>Your answer: " + answers[q.id] + ". Correct answer: " + q.ans + ".</p><p class='zh'>你的答案：" + answers[q.id] + "。正確答案：" + q.ans + "。</p><p class='en'>" + q.whyEn + "</p><p class='zh'>" + q.whyZh + "</p>";
+    // 交卷後的錯題也拆開顯示。這裡用這份卷打亂後的選項，字母才對得上。
+    d.className = "card revitem";
+    d.innerHTML = reviewBody(q, answers[q.id]);
     box.appendChild(d);
   });
   document.getElementById("againBtn").addEventListener("click", () => {
@@ -1328,10 +1348,35 @@ function figHtml(q) {
     return "<div class='figwrap'><img class='fig' src='" + src + "' alt='" + f.en + "'><p class='figcap'><span class='en'>" + f.en + " Tap to enlarge.</span><span class='zh'>" + f.zh + " 點圖可以放大。</span></p></div>";
   }).join("");
 }
+function choiceRows(q, picked) {
+  // 把 A 至 D 逐行列出。正確的一項標綠；如果這題答錯過，你選的那項標紅。
+  return q.choices.map(c => {
+    const right = c.k === q.ans;
+    const wrong = picked && picked === c.k && picked !== q.ans;
+    return "<div class='choice locked" + (right ? " right" : "") + (wrong ? " wrong" : "") + "'><span class='letter'>" + c.k + "</span>" + c.en + "<span class='zh'>" + c.zh + "</span></div>";
+  }).join("");
+}
+function correctChoice(q) {
+  return q.choices.find(c => c.k === q.ans) || { en: "", zh: "" };
+}
+function reviewBody(q, picked) {
+  const right = correctChoice(q);
+  let html = "<div class='revq'><p class='en'>" + q.en + "</p><p class='zh'>" + q.zh + "</p></div>";
+  html += figHtml(q);
+  html += "<div class='revchoices'>" + choiceRows(q, picked) + "</div>";
+  if (picked) {
+    html += "<p class='en'>Your answer: " + picked + ". Correct answer: " + q.ans + ".</p>";
+    html += "<p class='zh'>你的答案：" + picked + "。正確答案：" + q.ans + "。</p>";
+  }
+  html += "<div class='ansbox'><p class='mem'>Answer · 答案</p><p class='en'>" + q.ans + ". " + right.en + "</p><p class='zh'>" + q.ans + "。 " + right.zh + "</p></div>";
+  html += "<div class='whybox'><p class='mem'>Why · 為什麼</p><p class='en'>" + q.whyEn + "</p><p class='zh'>" + q.whyZh + "</p></div>";
+  return html;
+}
 function itemHtml(q, n, total) {
   const st = statOf(q.id);
   // 錯題與貼士頁用原本次序，並寫上序號，方便知道看到第幾題。
-  return "<div class='card'><p class='qno'>" + n + " / " + total + "</p><p class='en'>" + q.en + "</p><p class='zh'>" + q.zh + "</p>" + figHtml(q) + "<p class='en'>Answer " + q.ans + ". " + q.whyEn + "</p><p class='zh'>答案 " + q.ans + "。 " + q.whyZh + "</p><p class='small'>Missed " + st.wrong + " time(s), then correct " + st.streak + " time(s) in a row. 錯過 " + st.wrong + " 次，之後連續答對 " + st.streak + " 次。</p></div>";
+  const miss = st.wrong > 0 ? "<p class='small revmiss'>Missed " + st.wrong + " time(s), then correct " + st.streak + " time(s) in a row. 錯過 " + st.wrong + " 次，之後連續答對 " + st.streak + " 次。</p>" : "";
+  return "<div class='card revitem'><p class='qno'>" + n + " / " + total + "</p>" + reviewBody(q) + miss + "</div>";
 }
 function numbered(list) {
   return list.map((q, i) => itemHtml(q, i + 1, list.length)).join("");
