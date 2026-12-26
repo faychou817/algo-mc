@@ -1,5 +1,5 @@
 // 先向網站拿最新頁面；沒有網路時，才用手機裡存下的舊頁。
-const CACHE = "algo-mc-v6";
+const CACHE = "algo-mc-v8";
 const FILES = ["./", "./index.html", "./apple-touch-icon.png", "./manifest.webmanifest",
   "./figures/rr-table.jpg", "./figures/support-resistance.jpg", "./figures/hh-ll.jpg",
   "./figures/morning-star.jpg", "./figures/morning-star-rule.jpg", "./figures/ma-ema.jpg",
